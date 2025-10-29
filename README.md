@@ -100,7 +100,6 @@
 ![Get-VM Verification](screenshots/07-VM-Verified.png)
 
 
-# New Additions (DELETE REMINDER LATER!!!!)
 
 ### VM Setup and Active Directory Installation
 5. **Start the VM**:
@@ -193,3 +192,95 @@ DomainControllers: {AD-Lab-DC.lab.local}
 - **WSL2 Conflict**: If Hyper-V connectivity fails, pause WSL2 (`wsl --shutdown`) before starting or connecting to the VM. This resolves most "drive not found" or connection errors.
 - **AD Installation Bug**: If `Install-WindowsFeature` fails, verify internet connectivity (`ping 8.8.8.8`) and re-run. Alternatively, check the Server Manager GUI for errors under **Manage > Add Roles and Features**.
 - **Login Confusion**: Post-AD setup, use `lab\Administrator` (not just `Administrator`) to log in. This catches many users off guard due to the domain context switch.
+
+#
+
+12. **Activate the Evaluation VM** (Internet Required):
+
+![slmgr activation confirmation](screenshots/17-slmgr.png)
+
+**Critical**: Activate **within 10 days** (`slmgr /ato`) or VM **shuts down** (per Step 4). **Internal switch (ADLabSwitch) fails NAT** — **common Hyper-V issue** (routing/DNS loopback).
+
+#### **12.1 Test Internal Switch (Expected: Fail)**
+**In VM** (Admin PowerShell):
+```powershell
+ping 8.8.8.8
+nslookup google.com
+```
+**Expected**:
+```
+Reply from 192.168.1.10: Destination host unreachable.
+DNS request timed out. Server: UnKnown Address: ::1
+```
+
+#### **12.2 Fix: Create/Connect External Switch (Bifrost)**
+**On HOST** (Admin PowerShell):
+
+1. **List switches**:
+   ```powershell
+   Get-VMSwitch
+   ```
+   - Look for **External** (e.g., Bifrost). If none → create.
+   ![List Switches](screenshots/Get-VM-Swtich-Bifrost.png)
+
+2. **Create Bifrost** (auto-picks Ethernet):
+   ```powershell
+   $adapter = (Get-NetAdapter | Where-Object {$_.Status -eq "Up" -and $_.Name -notlike "vEthernet*"}).Name
+   New-VMSwitch -Name "Bifrost" -NetAdapterName $adapter -AllowManagementOS $true
+   ```
+   ![Bifrost Created](screenshots/Bifrost-New-VM-Switch.png)
+
+3. **Connect VM**:
+   ```powershell
+   Connect-VMNetworkAdapter -VMName "AD-Lab-DC" -SwitchName "Bifrost"
+   Start-VM -Name "AD-Lab-DC"
+   ```
+   ![VM Connected to Bifrost](screenshots/12c-VM-Connected-Bifrost.png)
+
+#### **12.3 DHCP + Test Internet**
+**In VM**:
+```powershell
+ipconfig /renew
+ipconfig /all
+ping 8.8.8.8
+ping google.com
+```
+![DHCP Success](screenshots/20-Verify-VM-IP.png)
+![Internet Works](screenshots/Ipconfig-renew-ping.png)
+
+
+
+#### **12.4 Activate**
+**In VM** (Admin CMD):
+```cmd
+slmgr /ato
+slmgr /xpr
+```
+**Expected**: "Windows is activated".
+![Activation Confirmed](screenshots/17-slmgr.png)
+![Activation Confirmed](screenshots/slmgr-xpr.png)
+
+#### **12.5 Hygiene: Theme Naming (Mjolnir Adapter)**
+**Naming = your choice** (Norse, Star Wars, etc.). I use **Thor theme** for clarity.
+
+**Whatever floats your nerdy little boat! (Takes one to know one...c'mon)**
+
+**In VM** (after internet):
+1. **Rename adapter** (Hyper-V auto-created it):
+   ```powershell
+   Get-NetAdapter
+   Rename-NetAdapter -Name "Ethernet" -NewName "Mjolnir"  # Or "Ethernet 2"
+   ```
+  ![Get adapter and rename](screenshots/18-VM-NET-ADAPTER.png)
+
+2. **Optional fallback** (static IP/DNS if back on Internal):
+   ```powershell
+   New-NetIPAddress -InterfaceAlias "Mjolnir" -IPAddress 192.168.1.24 -PrefixLength 24 -DefaultGateway 192.168.1.1
+   Set-DnsClientServerAddress -InterfaceAlias "Mjolnir" -ServerAddresses ("8.8.8.8","8.8.4.4")
+   ```
+![Rename adapter steps](screenshots/19-VM-IP-Alias.png)
+
+**Bifrost = bridge to internet. Mjolnir = net adapter - hammering packets! Conquering connectivity! Theme yours!**
+
+#
+
