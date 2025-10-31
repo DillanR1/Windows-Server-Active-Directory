@@ -1,6 +1,6 @@
 ![micsrosoft downloads page](screenshots/GOD_MODE_ACTIVATE.png)
 #
-
+ 
 ### ISO Setup and Validation
 1. **Install the ISO**:
    - Download Windows Server 2022 Standard Evaluation (x64 English) from [microsoft.com/en-us/evalcenter/download-windows-server-2022](https://www.microsoft.com/en-us/evalcenter/download-windows-server-2022).
