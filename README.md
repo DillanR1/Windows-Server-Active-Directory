@@ -1,3 +1,6 @@
+![micsrosoft downloads page](screenshots/GOD_MODE_ACTIVATE.png)
+#
+
 ### ISO Setup and Validation
 1. **Install the ISO**:
    - Download Windows Server 2022 Standard Evaluation (x64 English) from [microsoft.com/en-us/evalcenter/download-windows-server-2022](https://www.microsoft.com/en-us/evalcenter/download-windows-server-2022).
@@ -235,7 +238,7 @@ DNS request timed out. Server: UnKnown Address: ::1
    Connect-VMNetworkAdapter -VMName "AD-Lab-DC" -SwitchName "Bifrost"
    Start-VM -Name "AD-Lab-DC"
    ```
-   ![VM Connected to Bifrost](screenshots/12c-VM-Connected-Bifrost.png)
+
 
 #### **12.3 DHCP + Test Internet**
 **In VM**:
@@ -284,3 +287,69 @@ slmgr /xpr
 
 #
 
+### 13. Create AD Users and Groups
+- Open **Active Directory Users and Computers** (`dsa.msc`).
+- Right-click `lab.local` > **New > Organizational Unit** > `LabUsers`.
+
+**Create test user:**
+- Right-click `LabUsers` > **New > User**.
+  - First: `Test`, Last: `User`, Logon: `testuser`.
+  - Password: `TestP@ss2025!` (uncheck change at logon).
+
+**Create group:**
+- Right-click `LabUsers` > **New > Group**.
+  ![New Group Menu](screenshots/003-Lab-Practice-Add-User.png)
+  - `LabAdmins` (Security, Global).
+
+**Add testuser:**
+- Right-click `testuser` > **Add to a group**.
+  ![Right-click testuser](screenshots/002-Right-click-testuser.png)
+- **OR** LabAdmins > Properties > **Members > Add** > `testuser`.
+  ![Add testuser](screenshots/001-testuser-to-LabAdmins.png)
+  ![Confirmed Member](screenshots/004-Lab-Practice-New-User-Confirmed.png)
+
+14. **Test User Login**:
+    - From another machine (or a new VM in the same Hyper-V environment), join the `lab.local` domain:
+      - Ensure the VM is on the same virtual switch (`ADLabSwitch`) as `AD-Lab-DC`.
+      - Set DNS to the IP of `AD-Lab-DC` (run `ipconfig /all` on the DC to find its IP).
+      - Join via System Properties: Right-click Start > System > Change Settings > Change, select **Domain**, enter `lab.local`.
+    - Log in as `lab\testuser` with the password (`TestP@ss2025!`).
+    - **Note**: If login fails, verify DNS settings and ensure the DC is reachable (`ping AD-Lab-DC.lab.local`). WSL2 conflicts may disrupt networking—pause WSL2 (`wsl --shutdown`) if needed.
+    - **Screenshot**: Capture the login screen or desktop of the test user. ![Test User Login](screenshots/Other-User-Login.png)
+
+      ![VM Checkpoint](screenshots/Remote-AD-Lab-Access.png)
+#
+
+15. **Backup the VM**:
+    - On the host, in PowerShell, run: `Checkpoint-VM -Name AD-Lab-DC -SnapshotName "Post-AD-Setup"`
+    - Confirm the checkpoint in Hyper-V Manager (right-click `AD-Lab-DC` > Checkpoints).
+    - **Note**: This creates a restore point to recover from misconfigurations. Export the VM for longer-term backup: `Export-VM -Name AD-Lab-DC -Path "D:\VMs\Backups\AD-Lab-DC"`
+    ![Activation Confirmed](screenshots/Hyper-VManager-Backups.png)
+
+ 
+
+#
+
+
+    - **Note**: The evaluation VM expires after 180 days (per step 4). Plan to:
+      - Rebuild the lab with a fresh ISO before expiration.
+      - Purchase a Windows Server license for permanent use.
+      - Export checkpoints regularly to preserve configurations.
+    
+![Activation Confirmed](screenshots/slmgr-xpr.png)
+
+![VM Checkpoint](screenshots/BACK-UP-YOUR-VMS.png)
+
+
+### Troubleshooting Notes (Updated)
+- **Activation Issues**: If `slmgr /ato` fails, verify internet access (`ping 8.8.8.8`) and DNS settings. Run `slmgr /dli` for error details. Ensure activation within 10 days to avoid VM shutdowns.
+- **Networking Problems**: If domain join or login fails, confirm the client VM uses `ADLabSwitch` and DNS points to `AD-Lab-DC`’s IP. Pause WSL2 (`wsl --shutdown`) on the host and verify with `wsl --status`.
+- **Group Policy Errors**: If the GPO doesn’t apply, run `gpresult /r` on the client VM to check policy application. Ensure `testuser` is in `LabAdmins` and the GPO is linked to `LabUsers`.
+- **AD Misconfiguration**: If user creation or GPO fails, restart `AD-Lab-DC` and verify AD services (`Get-Service -Name ADWS, DNS`). Use Server Manager’s **AD DS** tab for diagnostics.
+
+### Final Notes
+- **Resume-Worthy Skills**: This lab demonstrates proficiency in Active Directory (forest setup, user/group management, GPO), Hyper-V, PowerShell automation, and troubleshooting.
+- **Expand the lab by:** 
+  - Adding more users and complex GPOs (e.g., password policies).
+  - Setting up a second DC for redundancy.
+  - Testing client authentication with additional VMs.
