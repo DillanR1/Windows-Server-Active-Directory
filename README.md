@@ -25,7 +25,7 @@ Full deployment of Windows Server 2022 Active Directory Domain Services in Hyper
 
 ---
 
-## 🔧 PowerShell Automation (Optional but Impressive)
+## 🔧 PowerShell Automation
 
 ### LabVMTools.ps1 - Automated VM Deployment Script
 
@@ -46,7 +46,7 @@ This custom PowerShell script automates Hyper-V VM creation and management. It's
 - Demonstrates PowerShell scripting proficiency
 - Shows error handling and user safety design
 - Proves infrastructure automation capabilities beyond GUI clicking
-- Available in repo for the bold (or daft) to explore
+- Available in repo to explore
 
 **Key Feature: Deletion Safety Mechanism**
 
@@ -70,7 +70,6 @@ if (Get-VM -Name $VMName -ErrorAction SilentlyContinue) {
 
 **Full script available:** `LabVMTools.ps1` in this repository. It's tested and safe with explicit confirmations—you can't accidentally nuke a VM. Still, read the documentation before use.
 
-**For recruiters:** This isn't just "I used PowerShell"—this is custom infrastructure automation with defensive programming.
 
 ---
 
