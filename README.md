@@ -1,18 +1,7 @@
 ![Microsoft Evaluation Center](screenshots/GOD_MODE_ACTIVATE.png)
 
-## 🎯 For Recruiters: What This Project Actually Demonstrates
-
-**"Active Directory experience"** typically means: *"I reset passwords in Active Directory Users & Computers."*
-
-**This project demonstrates:** 
-- Built the entire domain infrastructure from bare metal virtualization
-- Automated VM deployment with custom PowerShell scripting and safety mechanisms
-- Configured complete forest/domain architecture with DNS and networking
-- Implemented security hardening, hash verification, and backup procedures
-- Troubleshot Hyper-V networking conflicts, WSL2 interference, and activation issues
-- Created reusable automation tools for rapid lab environment deployment
-
-**Translation:** I don't just click through AD snap-ins—I can architect, deploy, and automate the infrastructure behind them. Whether it's help desk work that requires AD understanding or system administration roles, I've built the foundation from the ground up and can work at any level of the stack.
+## What This Project Demonstrates
+A complete Active Directory Domain Services deployment built from bare-metal virtualization: custom PowerShell automation with safety mechanisms, full forest/domain architecture with DNS and networking, security hardening with ISO hash verification and backup procedures, and resolution of real Hyper-V/WSL2 conflicts. This covers the infrastructure behind AD — architecting, deploying, and automating it — not just administering objects inside an existing domain.
 
 **GitHub:** https://github.com/DillanR1
 
@@ -42,7 +31,7 @@ Full deployment of Windows Server 2022 Active Directory Domain Services in Hyper
 
 **⚠️ WARNING: POWERFUL AUTOMATION AHEAD ⚠️**
 
-This custom PowerShell script automates Hyper-V VM creation and management. It's a **loyal companion with teeth**—very powerful, but better to understand it before running blindly. Tested and safe with built-in safeguards (you must type the exact VM name to delete anything), but always work with backups. Take my word for it rather than finding out firsthand. **Use with caution and backups.**
+This custom PowerShell script automates Hyper-V VM creation and management. It's a **loyal companion with teeth** -- it will serve faithfully but can absolutely bite you if not respected. Tested and safe with built-in safeguards (you must type the exact VM name to delete anything), but always work with backups. Take my word for it rather than finding out firsthand. **Use with caution and backups.**
 
 **What it does:**
 - ✅ Automated VM creation (Win11 or Windows Server 2022)
@@ -1145,14 +1134,14 @@ This lab environment uses evaluation software for educational and skill-building
 
 **Dillan Roby**  
 **GitHub:** https://github.com/DillanR1  
-**Portfolio:** [Your Portfolio URL]  
-**LinkedIn:** [Your LinkedIn Profile]
+**Portfolio:** https://roby-engineering.netlify.app/  
+**LinkedIn:** www.linkedin.com/in/dillan-roby/
 
 **Certification Track:**
 - CompTIA A+ (Certified)
-- CompTIA Network+ (In Progress)
-- CompTIA Security+ (Planned)
-- Microsoft Certified: Azure Administrator Associate (Planned)
+- CompTIA Network+ (Certified)
+- CompTIA Security+ (In Progress)
+
 
 **Core Competencies:**
 - Active Directory Domain Services architecture and administration
@@ -1179,7 +1168,7 @@ This lab environment uses evaluation software for educational and skill-building
 
 ---
 
-*This lab was completed as part of ongoing IT infrastructure training and practical skills development. Last updated: December 2024*
+*This lab was completed as part of ongoing IT infrastructure training and practical skills development. Last updated: July 2026*
 
 **Activation Reminder:** Don't forget to activate within 10 days! 🚨
 
