@@ -1016,17 +1016,7 @@ Restore-VMCheckpoint -VMName AD-Lab-DC -Name "Post-AD-Setup-Functional" -Confirm
 ## Real-World Applications
 
 ### IT Infrastructure Roles
-
-**What recruiters hear: "AD experience"**
-- Password resets in Active Directory Users & Computers
-- Unlocking user accounts
-- Basic group membership changes
-
-**What this project demonstrates:**
-- **Systems Administrator:** Full infrastructure deployment, not just account management
-- **Identity Engineer:** Understanding forest architecture, domain trusts, DNS integration
-- **DevOps Engineer:** Infrastructure automation with PowerShell, repeatable deployments
-- **Technical Architect:** Designing virtualized AD environments with proper segmentation
+The skills here map directly to systems administration (full infrastructure deployment), identity/directory work (forest architecture, DNS integration), and infrastructure automation (repeatable PowerShell deployments).
 
 ### Skills Transfer to Production Environments
 
